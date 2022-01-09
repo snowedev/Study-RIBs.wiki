@@ -17,7 +17,7 @@ TicTacToe 앱의 두 번째 RIB는 `LoggedOut`이라고 하며, 로그인 인터
 
 LoggedOut 폴더에서 아까 설치한 RIB 템플릿을 골라 LoggedOut이라는 이름으로 폴더 내에 생성
 
-## **생성된 코드 이해하기**
+### **생성된 코드 이해하기**
 
 ![image7](https://user-images.githubusercontent.com/42789819/148684020-58e17cca-95dc-42d5-8a72-1b9a7abaf386.jpg)
 LoggedOut RIB를 구성하는 모든 클래스가 생성되었습니다.
@@ -32,7 +32,7 @@ LoggedOut RIB를 구성하는 모든 클래스가 생성되었습니다.
 
 * `LoggedOutViewController`는 `LoggedOutPresentableListener`를 사용하여 동일한 종속성 반전 원칙에 따라 상호 작용자와 통신합니다.
 
-## **Login logic**
+### **Login logic**
 
 사용자가 "Login" 버튼을 탭한 뒤, `LoggedOutViewController`는 사용자가 로그인하고싶어 하는 것을 알리기 위해 자신의 listener(`LoggedOutViewController`)를 호출해야 할 것입니다. listener는 로그인 요청 처리하기 위해 게임에 참가하려는 player들의 이름을 받아야 할 것입니다.
 
