@@ -1,12 +1,9 @@
-# [iOS] RIB Arichitecture Tutorial 1
-
-## 목표
-
-<img width=60% src="https://user-images.githubusercontent.com/42789819/148684045-b1986cc5-e03c-4fe9-8186-3dcf78ee30c5.gif">
+## **Goal**
 
 이번 튜토리얼의 목표는 다양한 RIB의 구성요소들을 이해하고, 특히 그들이 서로 어떻게 상호작용, 소통하는지 이해하는데에 있습니다. 이 튜토리얼이 끝나면, 사용자가 플레이어 이름들을 입력하고 로그인 버튼을 탭할 수 있는 화면을 가진 앱이 만들어져있을 것입니다. 로그인 버튼은 탭했을 때 Xcode 콘솔에 사용자가 입력한 플레이어의 이름이 출력될 것입니다.
+<img width=40% src="https://user-images.githubusercontent.com/42789819/148684045-b1986cc5-e03c-4fe9-8186-3dcf78ee30c5.gif">
 
-## 프로젝트 구조
+## **Project structure**
 
 우리가 제공하는 상용구 코드에는 두 개의 RIB(Root, LoggedOut)로 구성된 iOS 프로젝트가 포함되어 있습니다. 앱이 시작되면 `AppDelegate`는 `루트 RIB`를 빌드하고 애플리케이션에 대한 제어를 `루트 RIB`로 넘깁니다. `루트 RIB`의 목적은 RIB 트리의 루트 역할을 하는것과 필요할 때 자식에게 제어를 전달하는 것입니다. `루트 RIB`의 코드는 대부분 Xcode 템플릿에 의해 자동 생성되므로 이 코드를 이해하는 것은 지금 딱히 필요하지 않습니다.
 
@@ -14,13 +11,13 @@ TicTacToe 앱의 두 번째 RIB는 `LoggedOut`이라고 하며, 로그인 인터
 
 현재 `LoggedOut RIB`는 구현되어 있지 않습니다. `LoggedOut` 폴더를 열면 코드를 컴파일하는 데 필요한 일부 스텁이 포함된 DELETE_ME.swift 파일만 찾을 수 있습니다. 이 튜토리얼에서는 `LoggedOut RIB`의 적절한 구현을 만들 것입니다.
 
-## LoggedOut RIB 생성
+## **LoggedOut RIB 생성**
 
 <img width=49% alt="image" src="https://user-images.githubusercontent.com/42789819/148683810-5f092a35-3a21-42b2-b5aa-de100f60e751.png"><img width=49% alt="image" src="https://user-images.githubusercontent.com/42789819/148683795-9d169138-7406-4512-9661-cd7e852bc0cf.png">
 
 LoggedOut 폴더에서 아까 설치한 RIB 템플릿을 골라 LoggedOut이라는 이름으로 폴더 내에 생성
 
-## 생성된 코드 이해하기
+## **생성된 코드 이해하기**
 
 ![image7](https://user-images.githubusercontent.com/42789819/148684020-58e17cca-95dc-42d5-8a72-1b9a7abaf386.jpg)
 LoggedOut RIB를 구성하는 모든 클래스가 생성되었습니다.
@@ -35,7 +32,7 @@ LoggedOut RIB를 구성하는 모든 클래스가 생성되었습니다.
 
 * **LoggedOutViewController**는 **LoggedOutPresentableListener**를 사용하여 동일한 종속성 반전 원칙에 따라 상호 작용자와 통신합니다.
 
-## Login logic
+## **Login logic**
 
 사용자가 "Login" 버튼을 탭한 뒤, `LoggedOutViewController`는 사용자가 로그인하고싶어 하는 것을 알리기 위해 자신의 listener(`LoggedOutViewController`)를 호출해야 할 것입니다. listener는 로그인 요청 처리하기 위해 게임에 참가하려는 player들의 이름을 받아야 할 것입니다.
 
@@ -82,7 +79,7 @@ private func playerName(_ name: String?, withDefaultName defaultName: String) ->
 }
 ```
 
-## Tutorial 1 완성
+## **Tutorial 1 완성**
 
 축하합니다! 첫 번째 RIB를 만들었습니다. 지금 프로젝트를 빌드하고 실행하면 대화형 버튼이 있는 로그인 인터페이스가 표시됩니다. 버튼을 탭하면 Xcode 콘솔에 플레이어 이름이 인쇄된 것을 볼 수 있습니다.
 
