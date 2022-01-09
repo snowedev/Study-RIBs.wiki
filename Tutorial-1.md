@@ -1,7 +1,7 @@
 ## **Goal**
 
 이번 튜토리얼의 목표는 다양한 RIB의 구성요소들을 이해하고, 특히 그들이 서로 어떻게 상호작용, 소통하는지 이해하는데에 있습니다. 이 튜토리얼이 끝나면, 사용자가 플레이어 이름들을 입력하고 로그인 버튼을 탭할 수 있는 화면을 가진 앱이 만들어져있을 것입니다. 로그인 버튼은 탭했을 때 Xcode 콘솔에 사용자가 입력한 플레이어의 이름이 출력될 것입니다.  
-<img width=40% src="https://user-images.githubusercontent.com/42789819/148684045-b1986cc5-e03c-4fe9-8186-3dcf78ee30c5.gif">
+
 
 ## **Project structure**
 
@@ -22,15 +22,15 @@ LoggedOut 폴더에서 아까 설치한 RIB 템플릿을 골라 LoggedOut이라�
 ![image7](https://user-images.githubusercontent.com/42789819/148684020-58e17cca-95dc-42d5-8a72-1b9a7abaf386.jpg)
 LoggedOut RIB를 구성하는 모든 클래스가 생성되었습니다.
 
-* **LoggedOutBuilder**는 **LoggedOutBuildable**을 준수하므로 빌더를 사용하는 다른 RIB는 빌드 가능한 프로토콜을 준수하는 모의 인스턴스를 사용할 수 있습니다.
+* `LoggedOutBuilder`는 `LoggedOutBuildable`을 준수하므로 빌더를 사용하는 다른 RIB는 빌드 가능한 프로토콜을 준수하는 모의 인스턴스를 사용할 수 있습니다.
 
-* **LoggedOutInteractor**는 **LoggedOutRouting** 프로토콜을 사용하여 **Router**와 통신합니다. 이것은 Interactor가 필요한 것을 선언하고 이 경우 LoggedOutRouter와 같은 다른 단위가 구현을 제공하는 종속성 반전 원칙을 기반으로 합니다. 빌드 가능한 프로토콜과 유사하게 이를 통해 인터랙터가 단위 테스트될 수 있습니다. **LoggedOutPresentable**은 인터랙터가 뷰 컨트롤러와 통신할 수 있도록 하는 동일한 개념입니다.
+* `LoggedOutInteractor`는 `LoggedOutRouting` 프로토콜을 사용하여 `Router`와 통신합니다. 이것은 Interactor가 필요한 것을 선언하고 이 경우 `LoggedOutRouter`와 같은 다른 단위가 구현을 제공하는 종속성 반전 원칙을 기반으로 합니다. 빌드 가능한 프로토콜과 유사하게 이를 통해 인터랙터가 단위 테스트될 수 있습니다. `LoggedOutPresentable`은 인터랙터가 뷰 컨트롤러와 통신할 수 있도록 하는 동일한 개념입니다.
 
-* **LoggedOutRouter**는 Interactor와 통신하기 위해 **LoggedOutInteractable**에서 필요한 것을 선언합니다.
+* `LoggedOutRouter`는 Interactor와 통신하기 위해 `LoggedOutInteractable`에서 필요한 것을 선언합니다.
 
-  **LoggedOutViewControllable**을 사용하여 뷰 컨트롤러와 통신합니다.
+  `LoggedOutViewControllable`을 사용하여 뷰 컨트롤러와 통신합니다.
 
-* **LoggedOutViewController**는 **LoggedOutPresentableListener**를 사용하여 동일한 종속성 반전 원칙에 따라 상호 작용자와 통신합니다.
+* `LoggedOutViewController`는 `LoggedOutPresentableListener`를 사용하여 동일한 종속성 반전 원칙에 따라 상호 작용자와 통신합니다.
 
 ## **Login logic**
 
@@ -84,3 +84,5 @@ private func playerName(_ name: String?, withDefaultName defaultName: String) ->
 축하합니다! 첫 번째 RIB를 만들었습니다. 지금 프로젝트를 빌드하고 실행하면 대화형 버튼이 있는 로그인 인터페이스가 표시됩니다. 버튼을 탭하면 Xcode 콘솔에 플레이어 이름이 인쇄된 것을 볼 수 있습니다.
 
 요약하자면, 이 튜토리얼에서는 Xcode 템플릿에서 새 RIB를 생성하고 인터페이스를 업데이트했으며 사용자가 입력한 데이터를 뷰 컨트롤러에서 인터랙터로 전달하는 버튼 탭 이벤트에 대한 핸들러를 추가했습니다. 이를 통해 이 두 단위 간의 책임을 분리하고 코드의 테스트 가능성을 개선할 수 있습니다.
+
+<img width=40% src="https://user-images.githubusercontent.com/42789819/148684045-b1986cc5-e03c-4fe9-8186-3dcf78ee30c5.gif">
