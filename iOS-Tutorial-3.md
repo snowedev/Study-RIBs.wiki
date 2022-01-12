@@ -181,7 +181,7 @@ Reactive programming techniques are used widely in RIBs architecture. One of the
 
 In our case, the game score should be updated by the `TicTacToe` RIB as this RIB controls the state of the current game. This score should be read by the `OffGame` RIB as it will be displayed at the screen owned by this RIB. `TicTacToe` and `OffGame` don't know about each other and can't exchange data directly. However, both of them have the same parent - the `LoggedIn` RIB. We will have to implement the score stream in this RIB to give access to the stream to both its children.
 
-Create a new Swift file named `ScoreStream` in `LoggedIn` group and add it to `TicTacToe` target. To save time, use the provided implementation of the stream available [here](https://github.com/uber/ribs/blob/assets/tutorial_assets/ios/tutorial3-rib-di-and-communication/source/source2.swift?raw=true).  
+Create a new Swift file named `ScoreStream` in `LoggedIn` group and add it to `TicTacToe` target. To save time, use the provided implementation of the stream available [here](https://github.com/uber/ribs/blob/assets/tutorial_assets/ios/tutorial3-rib-di-and-communication/source/source2.swift).  
 
 Notice that we have declared two versions of the score stream protocol, a read-only version named `ScoreStream`, and a mutable version named `MutableScoreStream`. We’ll explain the differences between the two below.
 
@@ -327,7 +327,7 @@ override func didBecomeActive() {
 }
 ```
 
-Finally, we have to implement the UI to display the scores. To save time, you can use the `OffGameViewController` implementation provided [here](https://github.com/uber/ribs/blob/assets/tutorial_assets/ios/tutorial3-rib-di-and-communication/source/source3.swift?raw=true).
+Finally, we have to implement the UI to display the scores. To save time, you can use the `OffGameViewController` implementation provided [here](https://github.com/uber/ribs/blob/assets/tutorial_assets/ios/tutorial3-rib-di-and-communication/source/source3.swift).
 
 If you build and start the app now, you will see that it shows the score at the starting screen. We have added a reactive subscription that notifies the `OffGame` RIB each time the score changes and updated the view controller to respond to the change. However, we don't yet have the code to actually update the score after the game is over. Let's implement it.
 
