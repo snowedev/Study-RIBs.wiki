@@ -1,6 +1,5 @@
 #### [RIBs Documentation](Home)
 * [iOS Specific Questions](iOS-Specific-Questions)
-* [Android Specific Questions](Android-Specific-Questions)
 
 Once you've read through the documentation, learn the core concepts of RIBs by running through the tutorials and use RIBs more efficiently with the platform-specific tooling we've built.
 
