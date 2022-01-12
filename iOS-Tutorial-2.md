@@ -210,7 +210,7 @@ extension RootViewController: LoggedInViewControllable {
 }
 ```
 
-We need to inject the `LoggedInViewControllable` instance into `LoggedIn` RIB. We'll not walk you through this right now, as this will be covered in [tutorial 3](../tutorial3-rib-di-and-communication). For now, just override the content of `LoggedInBuilder.swift` with [this code](https://gist.github.com/snowedev/26eda5a0eb137831672835c15128f234).
+We need to inject the `LoggedInViewControllable` instance into `LoggedIn` RIB. We'll not walk you through this right now, as this will be covered in [tutorial 3](../tutorial3-rib-di-and-communication). For now, just override the content of `LoggedInBuilder.swift` with [this code](https://github.com/uber/ribs/blob/assets/tutorial_assets/ios/tutorial2-composing-ribs/source/source1.swift).
 
 Now the `LoggedIn` RIB can show and hide its child RIBs views by invoking methods on the `LoggedInViewControllable` implemented by the `Root` RIB.
 
@@ -220,7 +220,7 @@ As mentioned previously, `LoggedIn` RIB is viewless, it can only switch between 
 
 Follow the same instructions as in our [previous tutorial](../tutorial1) to create a RIB with a view. We'd suggest creating a new group for it called "OffGame".
 
-Once you've created the RIB, implement its UI in `OffGameViewController` class. To save time, you can use [the provided implementation](https://gist.github.com/snowedev/684c4efc417d9c300ef5e0530fa31782).
+Once you've created the RIB, implement its UI in `OffGameViewController` class. To save time, you can use [the provided implementation](https://github.com/uber/ribs/blob/assets/tutorial_assets/ios/tutorial2-composing-ribs/source/source2.swift).
 
 Now, let's connect the newly created `OffGame` RIB with its parent `LoggedIn`. The `LoggedIn` RIB should be able to build the `OffGame` RIB and attach it as a child.
 
