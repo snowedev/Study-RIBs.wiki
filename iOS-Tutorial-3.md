@@ -169,7 +169,7 @@ init(player1Name: String, player2Name: String) {
 ...
 ```
 
-Finally, we will have to update the UI of the `OffGame` RIB's view controller to display the player names on screen. To save time, you may use the provided code [here](https://github.com/uber/ribs/blob/assets/tutorial_assets/ios/tutorial3-rib-di-and-communication/source/source1.swift?raw=true). 
+Finally, we will have to update the UI of the `OffGame` RIB's view controller to display the player names on screen. To save time, you may use the provided code [here](https://github.com/uber/ribs/blob/assets/tutorial_assets/ios/tutorial3-rib-di-and-communication/source/source1.swift). 
 
 Now you should be able to launch the app and see the player names at start screen after logging in.
 
